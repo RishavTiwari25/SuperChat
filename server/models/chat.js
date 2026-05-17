@@ -10,8 +10,8 @@ const chatSchema = new mongoose.Schema({
         type: mongoose.Schema.Types.ObjectId, ref: 'messages'
     },
     unreadMessageCount : {
-        type : Number,
-        default : 0
+        type : Object,
+        default : {}
     }
 },{timestamps : true});
 

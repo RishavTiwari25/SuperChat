@@ -8,10 +8,31 @@ router.post('/new-message', authMiddleware, async (req, res) => {
         //store thr message in message collection
         const newMessage = new Message(req.body);
         const savedMessage = await newMessage.save();
-        //update the latest message in chat collection
-        const currentChat = await Chat.findById(req.body.chatId);
-        currentChat.LastMessage = savedMessage._id;
-        await currentChat.save();
+
+        const currentChat = await Chat.findById(req.body.chatId).select('members');
+        if (!currentChat) {
+            return res.status(404).send({
+                message: 'Chat not found',
+                success: false,
+            });
+        }
+
+        const unreadUpdates = {};
+        currentChat.members.forEach((memberId) => {
+            if (String(memberId) !== String(req.userId)) {
+                unreadUpdates[`unreadMessageCount.${String(memberId)}`] = 1;
+            }
+        });
+
+        const updateQuery = {
+            LastMessage: savedMessage._id,
+        };
+
+        if (Object.keys(unreadUpdates).length > 0) {
+            updateQuery.$inc = unreadUpdates;
+        }
+
+        await Chat.findByIdAndUpdate(req.body.chatId, updateQuery, { new: true });
 
         res.status(201).send({
             message : 'Message sent successfully',
