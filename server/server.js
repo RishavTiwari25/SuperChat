@@ -8,17 +8,17 @@ const dbconfig = require('./config/dbConfig');
 
 const server = require('./app');
 
-const port = process.env.PORT_NUMBER || 5000;
+const PORT = process.env.PORT || 5000;
 
 server.on('error', (error) => {
     if (error.code === 'EADDRINUSE') {
-        console.error(`Port ${port} is already in use. Stop the existing process and try again.`);
+        console.error(`Port ${PORT} is already in use. Stop the existing process and try again.`);
         process.exit(1);
     }
 
     throw error;
 });
 
-server.listen(port,()=>{
-    console.log('server is listening on port ' + port);
+server.listen(PORT,()=>{
+    console.log('server is listening on port ' + PORT);
 });
