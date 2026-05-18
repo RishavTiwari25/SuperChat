@@ -29,8 +29,8 @@ function Header({socket}){
         
 <div className="app-header">
     <div className="app-logo">
-        <i className="fa fa-comments" aria-hidden="true"></i>
-          Super Chat
+        <img src="https://images.unsplash.com/photo-1446776653964-20c1d3a81b06?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8ZW58MHx8fHx8fDA%3D&auto=format&fit=crop&w=200&q=80" alt="Earth" className="logo-image" />
+        <span className="logo-text">Super Chat</span>
         </div>
     <div className="app-user-profile">
          {user?.profilePic && <img src={user.profilePic} alt="Profile-pic" className="logged-user-profile-pic" onClick={() => navigate('/profile')} />}
